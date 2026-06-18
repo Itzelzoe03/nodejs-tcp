@@ -1,0 +1,33 @@
+const net = require('net');
+
+const readline=require('readline-sync')
+
+const server = net.createServer()
+
+server.on('connection', (socket)=>{
+    socket.on('data',(data)=>{
+        console.log('\nMensaje recibido desde el cliente:' + data)
+        sendLine(socket)
+    })
+
+    socket.on('close',()=>{
+        console.log('Comunicacion finalizada')
+    })
+
+    socket.on('error', (err)=>{
+        console.log(err.message)
+    })
+})
+
+server.listen(4000, ()=>{
+    console.log("servidor escuchando en la puerta", server.address().port)
+})
+
+function sendLine(socket){
+    var line = readline.question('\nDigite la respuesta\t')
+    if (line == "0"){
+        socket.end()
+    }else{
+        socket.write(line)
+    }
+}
